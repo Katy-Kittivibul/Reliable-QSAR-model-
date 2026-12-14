@@ -1,0 +1,32 @@
+# Data and saved models
+data/
+models/
+
+# Reports (ignore logs, CSVs, DBs, and audits; keep only PNG figures for README/report)
+reports/*
+!reports/figures/
+reports/figures/*
+!reports/figures/*.png
+
+# Project planning, checklists, and private working notes
+PLAN.md
+plan.md
+TODO_BEFORE_PUBLISH.md
+todo_before_publish.md
+private/
+
+# Environment backups
+backup.yml
+*backup*.yml
+env_backup_*.yml
+
+# Python and Jupyter
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+
+# Secrets
+.env
+kaggle.json
+.kaggle/
+access_token

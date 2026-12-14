@@ -1,0 +1,29 @@
+name: tox21-qsar
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - matplotlib
+  - seaborn
+  - scikit-learn
+  - jupytext
+  - ipykernel
+  - kagglehub
+  - lightgbm
+  - joblib
+  - nbconvert
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu128
+      # torch is pinned to the version of the main environment. The cu128 extra index above gives the GPU build.
+      # GPU build used: pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
+      # CPU only: pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
+      - torch==2.11.0
+      - torch_geometric
+      - optuna
+      # Stored descriptors need numpy 1.x (BertzCT differs under numpy 2.4) and the PyPI wheel of RDKit.
+      # Install these after the conda packages so they replace the conda numpy and pandas.
+      - numpy==1.26.4
+      - scipy==1.13.1
+      - pandas==2.2.3
+      - rdkit==2025.9.4
